@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chainly Ecosystem — Service Registry</title>
+<meta name="description" content="Chainly Ecosystem registry: apps, API keys, unified points, and wallet.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="mark" aria-hidden="true">C</span>
+    <div><strong>Chainly Ecosystem</strong><small data-i18n="tagline">Registri layanan, poin &amp; dompet terpadu</small></div>
+  </div>
+  <div class="top-actions">
+    <div class="lang" role="group" aria-label="Language">
+      <button id="lang-id" type="button">ID</button><button id="lang-en" type="button">EN</button>
+    </div>
+    <button id="auth-btn" class="btn gold" type="button" data-i18n="login">Masuk Admin</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="eyebrow">CHAINLY ECOSYSTEM</p>
+    <h1 data-i18n="heroTitle">Satu registri untuk semua aplikasi Chainly.</h1>
+    <p class="sub" data-i18n="heroSub">Daftarkan aplikasi, terbitkan API key, pantau kesehatan layanan, dan kelola poin serta dompet pengguna dari satu dashboard.</p>
+  </section>
+
+  <section class="stats" id="stats" aria-label="Stats"></section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2 data-i18n="apps">Aplikasi Terdaftar</h2>
+      <div class="filters">
+        <input id="search" type="search" data-i18n-ph="searchPh" placeholder="Cari aplikasi…">
+        <select id="status-filter"><option value="" data-i18n="allStatus">Semua status</option>
+          <option value="active">active</option><option value="beta">beta</option>
+          <option value="maintenance">maintenance</option><option value="offline">offline</option></select>
+      </div>
+    </div>
+    <div id="apps" class="apps"></div>
+  </section>
+
+  <div class="grid2">
+    <section class="panel">
+      <h2 data-i18n="pointsWallet">Poin &amp; Dompet Demo</h2>
+      <p class="hint" id="demo-hint" data-i18n="loginHint">Masuk sebagai admin untuk melihat saldo dan ledger pengguna demo, menjalankan simulasi earn +500 dari BelajarKu, dan mengelola API key.</p>
+      <div id="demo-box" hidden>
+        <div class="balances">
+          <div><small data-i18n="pointsBalance">Saldo Poin</small><strong id="points-bal">–</strong></div>
+          <div><small data-i18n="walletBalance">Saldo Dompet</small><strong id="wallet-bal">–</strong></div>
+        </div>
+        <div class="row">
+          <button id="earn-btn" class="btn gold" type="button" data-i18n="earnBtn">Simulasi: Kursus BelajarKu selesai +500</button>
+          <button id="topup-btn" class="btn ghost" type="button" data-i18n="topupBtn">Top-up simulasi Rp50.000</button>
+        </div>
+        <h3 data-i18n="ledger">Ledger Terakhir</h3>
+        <ul id="ledger" class="ledger"></ul>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 data-i18n="activity">Aktivitas Terkini</h2>
+      <ul id="activity" class="activity"></ul>
+    </section>
+  </div>
+
+  <section class="panel" id="admin-panel" hidden>
+    <h2 data-i18n="registerApp">Daftarkan Aplikasi</h2>
+    <form id="app-form" class="form">
+      <label><span data-i18n="fName">Nama</span><input name="name" required minlength="2" placeholder="Chainly Chat"></label>
+      <label>Slug<input name="slug" required pattern="[a-z0-9]+(-[a-z0-9]+)*" placeholder="chainly-chat"></label>
+      <label>URL<input name="url" required type="url" placeholder="https://chat.chainly.id"></label>
+      <label><span data-i18n="fCategory">Kategori</span><input name="category" required placeholder="Social"></label>
+      <label class="wide"><span data-i18n="fDesc">Deskripsi</span><input name="description" maxlength="500"></label>
+      <button class="btn gold" type="submit" data-i18n="registerBtn">Daftarkan</button>
+    </form>
+    <p class="msg" id="form-msg" role="status"></p>
+  </section>
+</main>
+
+<dialog id="login-dialog">
+  <form id="login-form" class="form">
+    <h2 data-i18n="login">Masuk Admin</h2>
+    <label>Email<input name="email" type="email" required value="admin@chainly.id"></label>
+    <label><span data-i18n="fPassword">Kata Sandi</span><input name="password" type="password" required value="chainly-admin"></label>
+    <p class="hint" data-i18n="demoCred">Kredensial demo fiktif, sudah terisi.</p>
+    <p class="msg" id="login-msg" role="alert"></p>
+    <div class="row"><button class="btn gold" type="submit" data-i18n="loginBtn">Masuk</button>
+    <button class="btn ghost" type="button" id="login-cancel" data-i18n="cancel">Batal</button></div>
+  </form>
+</dialog>
+
+<dialog id="key-dialog">
+  <h2 data-i18n="keyTitle">API Key Baru</h2>
+  <p class="hint" data-i18n="keyHint">Salin sekarang — server hanya menyimpan hash-nya, kunci ini tidak bisa ditampilkan lagi.</p>
+  <code id="key-value"></code>
+  <div class="row"><button class="btn gold" type="button" id="key-copy" data-i18n="copy">Salin</button>
+  <button class="btn ghost" type="button" id="key-close" data-i18n="close">Tutup</button></div>
+</dialog>
+
+<footer><small>Chainly Ecosystem · demo fiktif · Node + Express + SQLite</small></footer>
+<script src="/app.js"></script>
+</body>
+</html>
