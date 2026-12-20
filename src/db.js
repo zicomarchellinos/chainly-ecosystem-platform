@@ -29,7 +29,7 @@ const SEED_APPS = [
   ['Tokoku', 'tokoku', 'https://toko.chainly.id', 'Commerce', 'Storefront and checkout for Indonesian small businesses.', 'active'],
   ['Social Feed', 'social-feed', 'https://feed.chainly.id', 'Social', 'Community feed with posts, reactions, and groups.', 'beta'],
   ['SolPump', 'solpump', 'https://solpump.chainly.id', 'Web3', 'Solana coin creator with launch tooling.', 'maintenance'],
-  ['ChainlyID', 'chainlyid', 'https://id.chainly.id', 'Identity', 'Single sign-on identity provider for the whole ecosystem.', 'active'],
+  ['ChainlySSO', 'chainlyid', 'https://id.chainly.id', 'Identity', 'Single sign-on identity provider for the whole ecosystem.', 'active'],
   ['FPS Shooter', 'fps-shooter', 'https://play.chainly.id/fps-shooter', 'Gaming', 'Browser FPS with multiplayer rooms and ranked seasons.', 'active'],
   ['Match Friends', 'match-friends', 'https://match.chainly.id', 'Social', 'Find friends and activity partners nearby.', 'beta'],
 ];

@@ -96,7 +96,7 @@ curl -X POST localhost:3000/api/points/earn \
 ```
 
 Seeded apps: Chainly SuperApp, BelajarKu, LacakAduan, ChainlyVerify,
-KampusKu, LayananPublik, Tokoku, Social Feed, SolPump, ChainlyID,
+KampusKu, LayananPublik, Tokoku, Social Feed, SolPump, ChainlySSO,
 FPS Shooter, Match Friends.
 
 ## License
@@ -180,7 +180,7 @@ curl -X POST localhost:3000/api/points/earn \
 
 Aplikasi yang di-seed: Chainly SuperApp, BelajarKu, LacakAduan,
 ChainlyVerify, KampusKu, LayananPublik, Tokoku, Social Feed, SolPump,
-ChainlyID, FPS Shooter, Match Friends.
+ChainlySSO, FPS Shooter, Match Friends.
 
 ## Lisensi
 
