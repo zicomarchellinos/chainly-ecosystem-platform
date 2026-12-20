@@ -185,3 +185,11 @@ ChainlyID, FPS Shooter, Match Friends.
 ## Lisensi
 
 MIT — lihat [LICENSE](LICENSE).
+
+## ChainlySSO
+
+Hub ini dan semua aplikasi Chainly di zmsg.my.id berbagi satu sesi
+ChainlySSO lewat client bersama `/chainlyid/chainlysso.js`: login sekali
+dikenali di mana-mana, profil (nama/foto) sinkron live, logout berlaku di
+semua aplikasi. Cara integrasi project baru dan API-nya didokumentasikan di
+README repo `chainlyid-sso-platform`.
